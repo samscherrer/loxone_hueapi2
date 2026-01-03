@@ -111,7 +111,7 @@ Direkt darunter findest du den Live-Status deiner virtuellen Eingänge. Die Tabe
 „Aktuelle Zustände“ listet jeden hinterlegten Button oder Bewegungsmelder mitsamt dem
 zuletzt gesendeten Wert und Zeitstempel. Das Ereignisprotokoll zeigt die neuesten
 Hue-Meldungen (inklusive Hinweis, ob der Wert an Loxone weitergereicht wurde). Die
-Ansicht aktualisiert sich automatisch alle drei Sekunden; zusätzlich kannst du über
+Ansicht aktualisiert sich automatisch alle zehn Sekunden; zusätzlich kannst du über
 **„Neu laden“** jederzeit manuell nachschauen.
 Über die Filterzeile über dem Ereignisprotokoll kannst du die Liste auf ein Datum
 einschränken und bei Bedarf mit „Zurück“/„Weiter“ seitenweise durch jeweils 20
@@ -257,12 +257,11 @@ Impuls erhält.
 
 Sobald ein Eintrag gespeichert ist, lauscht das Plugin auf den Hue-Eventstream und sendet die
 konfigurierten Werte automatisch an den angegebenen Miniserver (über die zuvor hinterlegte
-Basis-URL). Der Forwarder arbeitet ausschließlich mit dem Hue-Eventstream (SSE), damit Bewegungen
-und Tastendrücke nahezu ohne Verzögerung an Loxone weitergegeben werden. Falls der Eventstream
-nicht erreichbar ist (z. B. Netzwerk/TLS-Problem), werden keine Ereignisse weitergeleitet, bis die
-SSE-Verbindung wieder steht. Der benötigte Hintergrunddienst wird beim Aufruf der Weboberfläche
-automatisch gestartet; du musst keinen zusätzlichen Systemdienst konfigurieren. Das Forwarder-Log
-findest du – falls du es zur Fehlersuche benötigst – im Plugin-Verzeichnis unter `var/event_forwarder.log` (z. B.
+Basis-URL). Falls der Eventstream ausnahmsweise keine Daten liefert, fragt der Forwarder die
+Bewegungsmelder in kurzen Abständen per REST ab und erkennt so dennoch Statuswechsel. Der
+benötigte Hintergrunddienst wird beim Aufruf der Weboberfläche automatisch gestartet; du musst
+keinen zusätzlichen Systemdienst konfigurieren. Das Forwarder-Log findest du – falls du es zur
+Fehlersuche benötigst – im Plugin-Verzeichnis unter `var/event_forwarder.log` (z. B.
 `/opt/loxberry/data/plugins/hueapiv2/var/event_forwarder.log`).
 
 Über die Schaltflächen **„Test aktiv“**, **„Test inaktiv“** und – falls vorhanden – **„Test Reset“** im

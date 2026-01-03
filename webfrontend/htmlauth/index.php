@@ -2332,7 +2332,6 @@ header('Content-Type: text/html; charset=utf-8');
       };
 
       const VIRTUAL_EVENT_LIMIT = 20;
-      const VIRTUAL_EVENT_REFRESH_MS = 3000;
 
       const translateState = (value) => {
         const normalised = (value || '').toString().toLowerCase();
@@ -2811,7 +2810,7 @@ header('Content-Type: text/html; charset=utf-8');
           if (!state.virtualEventsLoading && state.virtualEventsFilters.before === null) {
             loadVirtualInputEvents();
           }
-        }, VIRTUAL_EVENT_REFRESH_MS);
+        }, 10000);
       };
 
       const renderVirtualInputForm = (entry = null) => {
